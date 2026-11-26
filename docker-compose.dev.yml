@@ -1,0 +1,17 @@
+version: "5.5.1"
+services:
+  node-app:
+    container_name: express-app-cont
+
+    build:
+      context: .
+      target: development
+      dockerfile: Dockerfile
+
+    volumes:
+      - ./src/:/app/src:ro
+
+    environment:
+      - NODE_ENV=development
+
+    command: npm run start-dev

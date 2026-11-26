@@ -1,0 +1,20 @@
+docker run --name express-app-cont -d -p 4000:4000 express-app
+
+docker run --name express-app-cont -v /home/marwan/Programming/docker:/app -d -p 4000:4000 express-app
+
+docker run --name express-app-cont -v /home/marwan/Programming/docker:/app:ro -d -p 4000:4000 express-app
+
+docker run --name express-app-cont -v $(pwd):/app:ro -d -p 4000:4000 express-app
+
+
+ this command will mount the current directory to /app in the container, but it will not mount the node_modules folder.
+ This is useful if you want to use the node_modules from the container instead of your local machine.
+ 
+docker run --name express-app-cont -v $(pwd):/app:ro -v /app/node_modules -d -p 4000:4000 express-app  
+ 
+
+
+docker run --name express-app-cont \
+  -v /home/marwan/Programming/docker/commands:/app \
+  -p 4000:4000 \
+  -d express-app

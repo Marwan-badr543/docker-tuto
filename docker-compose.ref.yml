@@ -1,0 +1,16 @@
+version: "5.5.1"
+services:
+  node-app:
+    container_name: express-app-cont
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    volumes:
+      - ./src/:/app/src:ro
+
+    ports:
+      - "4000:4000"
+
+    env_file:
+      - ./.env
