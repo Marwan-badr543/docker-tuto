@@ -36,7 +36,7 @@ const app = express();
 
 app.get("/", (req, res) => {
   redisClient.set("mykey", "Hello from Redis!")
-  res.send("<h1>Hello World! hi one way  Marwan byeeSDe</h1>")});
+  res.send("<h1>Hello World! from AWS</h1>")});
 
 app.get("/item", async (req, res) => {
   let key = await redisClient.get("mykey")

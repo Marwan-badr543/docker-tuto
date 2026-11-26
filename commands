@@ -18,3 +18,8 @@ docker run --name express-app-cont \
   -v /home/marwan/Programming/docker/commands:/app \
   -p 4000:4000 \
   -d express-app
+
+
+
+
+ssh -i ./ec2-docker.pem -o IdentitiesOnly=yes ubuntu@16.170.203.191  
